@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Settings - CuraAI</title>
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Settings CSS -->
+    <link rel="stylesheet" href="settings.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+    <nav>
+        <div class="logo">
+            <img src="CuraAI medical assistant logo.png" alt="CuraAI Logo">
+            <span>CuraAI</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="Workshop.html">Home</a>
+            <a href="Contact us.html">Contact</a>
+            <a href="login.html">Login</a>
+            <a href="services.html">Services</a>
+
+        </div>
+
+         <!-- RIGHT: Profile -->
+        <div class="profile" onclick="toggleProfileMenu()">
+            <img src="https://www.shutterstock.com/shutterstock/photos/1153673752/display_1500/stock-vector-profile-placeholder-image-gray-silhouette-no-photo-1153673752.jpg" alt="Profile">
+            <span>My Profile</span>
+
+            <div class="profile-menu" id="menu">
+                <a href="#">View Profile</a>
+                <a href="setting.html">Settings</a>
+                <a href="#">Logout</a>
+            </div>
+        </div>
+
+    </nav>
+</header>
+
+<!-- SETTINGS -->
+<section class="settings-container">
+
+    <h2>⚙️ Settings</h2>
+
+    <!-- Profile -->
+    <div class="setting-item">
+        <label>Full Name</label>
+        <input type="text" placeholder="Enter your name">
+    </div>
+
+    <div class="setting-item">
+        <label>Email</label>
+        <input type="email" placeholder="Enter your email">
+    </div>
+
+    <!-- Preferences -->
+    <div class="setting-item">
+        <label>Language</label>
+        <select>
+            <option>English</option>
+            <option>Hindi</option>
+        </select>
+    </div>
+
+    <!-- Notifications -->
+    <div class="setting-item toggle">
+        <label>Enable Notifications</label>
+        <input type="checkbox" checked>
+    </div>
+
+    <!-- Privacy -->
+    <div class="setting-item toggle">
+        <label>Share Health Data for AI Improvement</label>
+        <input type="checkbox">
+    </div>
+
+    <!-- Password -->
+    <div class="setting-item">
+        <label>Change Password</label>
+        <input type="password" placeholder="New password">
+    </div>
+
+    <button class="save-btn">Save Changes</button>
+
+</section>
+
+<!-- CHAT BUTTON -->
+<div class="chat-toggle" onclick="toggleChat()">
+    💬
+</div>
+
+<!-- CHATBOX -->
+<div class="chatbox" id="chatbox">
+    <div class="chat-header">
+        CURE AI
+        <span onclick="toggleChat()">✖</span>
+    </div>
+
+    <div class="chat-body" id="chat-body">
+        <div class="bot-msg">Hi 👋 How can I help you?</div>
+    </div>
+
+    <div class="chat-footer">
+        <input type="text" id="chat-input" placeholder="Type a message...">
+        <button onclick="sendMessage()">➤</button>
+    </div>
+</div>
+<script>
+function toggleProfileMenu() {
+    var menu = document.getElementById("menu");
+    menu.style.display = (menu.style.display === "block") ? "none" : "block";
+}
+</script>
+<script>
+function toggleChat() {
+    var box = document.getElementById("chatbox");
+    box.style.display = (box.style.display === "block") ? "none" : "block";
+}
+
+function sendMessage() {
+    let input = document.getElementById("chat-input");
+    let msg = input.value;
+
+    if (msg.trim() === "") return;
+
+    let chatBody = document.getElementById("chat-body");
+
+    // User message
+    let userMsg = document.createElement("div");
+    userMsg.className = "user-msg";
+    userMsg.innerText = msg;
+    chatBody.appendChild(userMsg);
+
+    // Bot reply (simple demo)
+    let botMsg = document.createElement("div");
+    botMsg.className = "bot-msg";
+    botMsg.innerText = "CURE AI: I'm still learning 🤖";
+    
+    setTimeout(() => {
+        chatBody.appendChild(botMsg);
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }, 500);
+
+    input.value = "";
+}
+</script>
+
+
+</body>
+</html>
